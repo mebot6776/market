@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Поиск</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="search.html">Поиск</a>
+        <a href="cart.html">Корзина</a>
+    </nav>
+
+    <main>
+        <input type="text" id="search-input" placeholder="Поиск товаров...">
+        <ul id="product-list">
+            <li data-name="Mac" data-price="1089" data-img="images/mac.webp">
+                <img src="images/mac.webp" alt="Mac">
+                <h2 class="vintage">Mac</h2>
+                <p>$1089</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </li>
+            <li data-name="m8" data-price="478" data-img="images/bmw.webp">
+                <img src="images/bmw.webp" alt="m8">
+                <h2>m8</h2>
+                <p>$478</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </li>
+            <li data-name="Negga" data-price="680" data-img="images/rab.webp">
+                <img src="images/rab.webp" alt="Negga">
+                <h2 class="slave">Negga</h2>
+                <p>$680</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </li>
+        </ul>
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const productList = document.getElementById('product-list');
+
+        // Поиск
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            const items = productList.querySelectorAll('li');
+            items.forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                if (name.includes(query)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Добавление в корзину
+        productList.addEventListener('click', e => {
+            if (e.target.classList.contains('add-to-cart')) {
+                const li = e.target.closest('li');
+                const product = {
+                    name: li.dataset.name,
+                    price: +li.dataset.price,
+                    img: li.dataset.img
+                };
+                // Получаем текущую корзину из localStorage или создаем новую
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                // Проверяем, есть ли товар в корзине - если есть, увеличиваем количество
+                const existing = cart.find(item => item.name === product.name);
+                if (existing) {
+                    existing.count++;
+                } else {
+                    product.count = 1;
+                    cart.push(product);
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`Товар "${product.name}" добавлен в корзину!`);
+            }
+        });
+    </script>
+</body>
+
+</html>

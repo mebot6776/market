@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Корзина</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="search.html">Поиск</a>
+        <a href="cart.html">Корзина</a>
+    </nav>
+
+    <main>
+        <h1>Корзина</h1>
+        <ul id="cart-list"></ul>
+        <p id="empty-msg" style="display:none;">Корзина пуста</p>
+        <button id="clear-cart">Очистить корзину</button>
+    </main>
+
+    <script>
+        const cartList = document.getElementById('cart-list');
+        const emptyMsg = document.getElementById('empty-msg');
+        const clearBtn = document.getElementById('clear-cart');
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cartList.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                clearBtn.disabled = true;
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            clearBtn.disabled = false;
+
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" width="50" style="vertical-align: middle;">
+                    <strong>${item.name}</strong> — $${item.price} x ${item.count} = $${item.price * item.count}
+                `;
+                cartList.appendChild(li);
+            });
+        }
+
+        clearBtn.addEventListener('click', () => {
+            if (confirm('Вы действительно хотите очистить корзину?')) {
+                localStorage.removeItem('cart');
+                renderCart();
+            }
+        });
+
+        renderCart();
+    </script>
+</body>
+
+</html>
